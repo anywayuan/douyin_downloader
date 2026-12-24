@@ -177,7 +177,7 @@ chmod +x douyin_downloader-linux-x64
 
 开始下载视频...
   下载进度: 100.0%
-✓ 视频下载完成: video/douyin_1706342400.mp4
+✓ 视频下载完成: /Users/你的用户名/Downloads/douyin_videos/douyin_1706342400.mp4
 ```
 
 ### 5. 继续下载或退出
@@ -188,7 +188,9 @@ chmod +x douyin_downloader-linux-x64
 
 ## 视频保存位置
 
-保存到当前系统默认下载位置
+保存到系统默认下载目录下的 `douyin_videos` 文件夹（macOS/Linux 通常是 `~/Downloads/douyin_videos/`）。
+如果无法获取系统下载目录，会退回到程序当前目录下的 `video/douyin_videos/`。
+程序启动时会打印 `视频保存目录: ...`，以那一行为准。
 
 ---
 
@@ -218,11 +220,11 @@ DEBUG=1 ./douyin_downloader-macos-x64
 ```
 请粘贴抖音分享的内容:
 [粘贴第一个视频]
-✓ 视频下载完成: video/douyin_1.mp4
+✓ 视频下载完成: ~/Downloads/douyin_videos/douyin_1.mp4
 
 请粘贴抖音分享的内容:
 [粘贴第二个视频]
-✓ 视频下载完成: video/douyin_2.mp4
+✓ 视频下载完成: ~/Downloads/douyin_videos/douyin_2.mp4
 
 请粘贴抖音分享的内容:
 q
@@ -318,12 +320,13 @@ q
 
 ### Q: 视频保存在哪里？
 
-**A: 保存在 `video` 文件夹中**
+**A: 保存在系统默认下载目录下的 `douyin_videos` 文件夹中**
 
-- Windows: `douyin_downloader-windows-x64.exe` 所在目录下的 `video` 文件夹
-- macOS/Linux: 程序所在目录下的 `video` 文件夹
+- macOS/Linux: `~/Downloads/douyin_videos/`
+- Windows: 一般是 `C:\Users\<用户名>\Downloads\douyin_videos\`
+- 如果获取不到系统下载目录，会退回到程序当前目录下的 `video/douyin_videos/`
 
-文件名格式：`douyin_时间戳.mp4`
+程序启动时会打印 `视频保存目录: ...`，以那一行为准。文件名格式：`douyin_时间戳.mp4`
 
 ---
 
@@ -344,7 +347,7 @@ q
 1. **链接提取**: 使用正则表达式从分享文本中提取抖音链接
 2. **地址解析**: 访问短链接，获取重定向后的长链接
 3. **多清晰度检测**: 从页面的 `bit_rate` 数组中提取所有可用清晰度
-4. **无水印处理**: 优先使用 `download_addr` 字段，自动转换 URL
+4. **无水印处理**: 兜底解析时优先尝试 `download_addr` 字段，并自动转换 URL（详见 [无水印下载文档](NO_WATERMARK.md)）
 5. **流式下载**: 使用异步流式下载，实时显示进度
 
 ### 技术栈

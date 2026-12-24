@@ -24,7 +24,4 @@ Cargo.lock
 Thumbs.db
 
 douyin_page.html
-LINK_FORMATS.md
-MULTI_QUALITY.md
-NO_WATERMARK.md
-TROUBLESHOOTING.md
+debug_page.html
