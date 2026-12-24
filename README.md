@@ -24,8 +24,11 @@
 2. 下载对应系统的文件：
    - **Windows**: `douyin_downloader-windows-x64.exe`
    - **macOS Intel**: `douyin_downloader-macos-x64`
-   - **macOS Apple Silicon (M1/M2)**: `douyin_downloader-macos-arm64`
+   - **macOS Apple Silicon (M1/M2/M3/M4)**: `douyin_downloader-macos-arm64`
    - **Linux**: `douyin_downloader-linux-x64`
+
+   > 💡 不确定 Mac 芯片型号？在终端执行 `uname -m`：输出 `arm64` 就选 `macos-arm64`，输出 `x86_64` 就选 `macos-x64`。
+   > 在 Apple Silicon 上运行 x64 版本且未安装 Rosetta 时会报 `Bad CPU type in executable`，请改下载 arm64 版本。
 
 3. 双击运行（或在终端中运行）
 
@@ -52,14 +55,15 @@ Apple 无法验证 "douyin_downloader" 是否包含可能危害 Mac 安全或泄
 **方法2：使用终端命令**
 
 ```bash
+# Apple Silicon 使用 arm64 文件名；Intel Mac 请把 arm64 换成 x64
 # 移除隔离属性
-xattr -d com.apple.quarantine douyin_downloader-macos-x64
+xattr -d com.apple.quarantine douyin_downloader-macos-arm64
 
 # 添加执行权限
-chmod +x douyin_downloader-macos-x64
+chmod +x douyin_downloader-macos-arm64
 
 # 运行程序
-./douyin_downloader-macos-x64
+./douyin_downloader-macos-arm64
 ```
 
 **方法3：右键打开**
@@ -105,8 +109,9 @@ cargo build --release
 
 **macOS**:
 ```bash
-chmod +x douyin_downloader-macos-x64
-./douyin_downloader-macos-x64
+# Apple Silicon 用 arm64；Intel 用 x64
+chmod +x douyin_downloader-macos-arm64
+./douyin_downloader-macos-arm64
 ```
 
 **Linux**:
@@ -124,7 +129,7 @@ chmod +x douyin_downloader-linux-x64
 **Windows**: 双击 `douyin_downloader-windows-x64.exe`  
 **macOS/Linux**: 在终端中运行
 ```bash
-./douyin_downloader-macos-x64  # macOS
+./douyin_downloader-macos-arm64  # macOS（Intel 换成 x64）
 ./douyin_downloader-linux-x64  # Linux
 ```
 
@@ -417,6 +422,13 @@ git push origin v1.0.1
 
 ## 更新日志
 
+### v1.0.1 (2026-12-24)
+
+**修复**:
+- 🍎 新增 macOS Apple Silicon (arm64) 构建，修复 M1/M2/M3/M4 上 `Bad CPU type in executable`
+- ✍️ 为 macOS 二进制添加 ad-hoc 签名
+- 📝 完善 macOS 下载与运行说明
+
 ### v1.0.0 (2025-01-28)
 
 **新功能**:
@@ -463,5 +475,5 @@ MIT License
 
 ---
 
-**最后更新**: 2025-01-28  
-**版本**: v1.0.0
+**最后更新**: 2026-12-24  
+**版本**: v1.0.1
